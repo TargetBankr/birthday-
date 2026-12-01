@@ -10,7 +10,7 @@ window.BIRTHDAY = {
   "birthDate": "2026-12-12",
   "siteTitle": "for Anshul, on the 12th",
   "lock": {
-    "heading": "WAIT , IT'S FOR YOU ONLY , ANSHUL 💕",
+    "heading": "WAIT , IT'S FOR YOU ONLY , BONCHI 😝💕",
     "lines": [
       "Patience. It's worth it, I promise.",
       "Something's waiting for you here.",
