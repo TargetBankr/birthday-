@@ -25,8 +25,9 @@
   // Hero title: put the name in italic accent
   (function () {
     const raw = fill(get("hero.title") || "Happy birthday, {name}.");
-    const name = who();
     const h = $("heroTitle");
+    const cands = [who(), (C.friendName || "").trim(), (C.nickname || "").trim()].filter(Boolean);
+    const name = cands.find((n) => raw.includes(n)) || who();
     const i = raw.indexOf(name);
     if (i < 0) { h.textContent = raw; return; }
     h.append(raw.slice(0, i));
@@ -89,12 +90,31 @@
 
   // ---------- music ----------
   const audio = $("music");
+  if (get("music.file")) {
+    $("soundHintText").textContent = fill(get("music.hint") || "sound on — there's a song in here");
+    $("soundHint").hidden = false;
+  }
+  function toast(text, ms) {
+    const t = document.createElement("div");
+    t.className = "toast";
+    t.innerHTML = '<span class="speaker" aria-hidden="true"><i></i><i></i><i></i></span>';
+    const s = document.createElement("span"); s.textContent = text; t.append(s);
+    document.body.append(t);
+    requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add("show")));
+    setTimeout(() => { t.classList.remove("show"); setTimeout(() => t.remove(), 500); }, ms || 4000);
+  }
   function startMusic() {
     const file = get("music.file");
     if (!file) return;
     audio.src = file;
+    audio.volume = 1;
     $("musicBtn").hidden = false;
-    audio.play().then(() => $("musicBtn").classList.add("playing")).catch(() => {});
+    audio.play().then(() => {
+      $("musicBtn").classList.add("playing");
+      setTimeout(() => toast(fill(get("music.toast") || "can't hear it? press volume up 🔊"), 4500), 900);
+    }).catch(() => {
+      toast("tap ♪ in the corner to play the music", 5000);
+    });
   }
   $("musicBtn").addEventListener("click", () => {
     if (audio.paused) { audio.play(); $("musicBtn").classList.add("playing"); }

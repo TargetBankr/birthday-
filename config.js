@@ -26,7 +26,7 @@ window.BIRTHDAY = {
   },
   "hero": {
     "eyebrow": "12 · 12",
-    "title": "Happy birthday,Anshul.",
+    "title": "Happy birthday, Anshul.",
     "subtitle": "Another year of you being exactly who you are. Scroll slowly — there's more down here than you think."
   },
   "memories": {
