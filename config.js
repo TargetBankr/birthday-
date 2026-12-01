@@ -41,6 +41,7 @@ window.BIRTHDAY = {
     "heading": "The ones I kept.",
     "intro": "A few photos I never deleted, for reasons that'll become obvious.",
     "autoLoadFromRepo": true,
+    "repo": "TargetBankr/birthday-",
     "items": []
   },
 
