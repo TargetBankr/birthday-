@@ -7,7 +7,7 @@
   {from} = your name
 */
 window.BIRTHDAY = {
-  "friendName": "Aman",
+  "friendName": "Anshul",
   "nickname": "",
   "fromName": "Subhu",
   "unlockAt": "2026-12-12T00:00:00+05:30",
