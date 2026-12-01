@@ -327,6 +327,35 @@
     if (bits.length) requestAnimationFrame(draw); else { running = false; cx.clearRect(0, 0, innerWidth, innerHeight); }
   }
 
+  // ---------- tap sparkle ----------
+  const SPARKS = ["♥", "✦", "♥", "✶", "•"];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.addEventListener("pointerdown", (e) => {
+    if (reduce || e.button > 0) return;
+    if (!$("lightbox").hidden) return;
+    const ring = document.createElement("span");
+    ring.className = "ring";
+    ring.style.left = e.clientX + "px"; ring.style.top = e.clientY + "px";
+    document.body.append(ring);
+    setTimeout(() => ring.remove(), 550);
+    const cs = colors();
+    for (let i = 0; i < 6; i++) {
+      const s = document.createElement("span");
+      s.className = "spark";
+      s.textContent = SPARKS[i % SPARKS.length];
+      const a = (Math.PI * 2 * i) / 6 + Math.random() * 0.6;
+      const d = 26 + Math.random() * 22;
+      s.style.left = e.clientX + "px"; s.style.top = e.clientY + "px";
+      s.style.setProperty("--dx", Math.cos(a) * d + "px");
+      s.style.setProperty("--dy", Math.sin(a) * d + "px");
+      s.style.setProperty("--rot", (Math.random() * 90 - 45) + "deg");
+      s.style.color = cs[i % 3 === 2 ? 2 : i % 2];
+      s.style.fontSize = 10 + Math.random() * 8 + "px";
+      document.body.append(s);
+      setTimeout(() => s.remove(), 750);
+    }
+  }, { passive: true });
+
   // ---------- go ----------
   if (isOpen()) showIntro(); else showLock();
 })();

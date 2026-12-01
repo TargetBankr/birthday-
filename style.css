@@ -12,7 +12,39 @@
   --mono: "Courier Prime", "Courier New", monospace;
 }
 
-* { box-sizing: border-box; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+/* no blue boxes on tap — keep a soft outline only for keyboard users */
+:focus { outline: none; }
+:focus-visible { outline: 2px dashed var(--accent); outline-offset: 4px; }
+button, .gift, .candle, .polaroid, .seal, .music { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+::selection { background: rgba(194, 65, 12, .22); }
+
+/* tap feedback */
+.gift:active { transform: scale(.94); }
+.seal:active { transform: scale(.88) !important; }
+.candle:active { transform: scale(.92); }
+.polaroid:active { transform: rotate(0) scale(.97); }
+.music:active { transform: scale(.88); }
+
+.spark {
+  position: fixed; z-index: 70; pointer-events: none;
+  font-size: 14px; line-height: 1; color: var(--accent);
+  transform: translate(-50%, -50%);
+  animation: spark .7s ease-out forwards;
+}
+@keyframes spark {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(.4); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(var(--rot)); }
+}
+.ring {
+  position: fixed; z-index: 69; pointer-events: none;
+  width: 10px; height: 10px; border-radius: 50%;
+  border: 2px solid var(--accent);
+  transform: translate(-50%, -50%);
+  animation: ring .5s ease-out forwards;
+}
+@keyframes ring { to { width: 54px; height: 54px; opacity: 0; } }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
