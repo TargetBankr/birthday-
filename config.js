@@ -64,7 +64,7 @@ window.BIRTHDAY = {
     "salutation": "Dear Anshul,",
     "body": "I'm not great at saying this stuff out loud, so I'm writing it down instead.\n\nThank you for being someone who makes ordinary moments feel a little more special, simply by being yourself.\n\nI'll always remember how you encouraged me during my board exams and helped me believe in myself. How you taught me to understand people better, to be more emotionally available, and to see things from perspectives I might have never considered otherwise. And perhaps most importantly, the way you've helped me understand myself a little better.\n\nYou've made a difference in my life in ways you might not even realise.\n\nI hope this year brings you everything you've been quietly wishing for, endless happiness, and all the beautiful things you deserve.\nFck this year is ending btw 😭.\n\nHappy birthday. I'm really glad you were born. 💕",
     "signoff": "Always there for you .",
-    "signature": "Yours Shubhiii"
+    "signature": "Yours Subhiii"
   },
   "ending": {
     "heading": "That's it. That's the website.",
